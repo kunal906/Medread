@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7fafb;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e6edf6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Soft clinical background */
+.bg-clinical {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(13, 148, 136, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 20%, rgba(14, 165, 233, 0.08), transparent 60%);
+}
+.dark .bg-clinical {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(13, 148, 136, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 20%, rgba(14, 165, 233, 0.10), transparent 60%);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.45s ease-out both;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: #111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print\:hidden { display: none !important; }
+  .print-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  header, .no-print, #input-panel, #byok-drawer, footer .no-print-footer { display: none !important; }
+  main { padding: 0 !important; margin: 0 !important; }
+  a { color: inherit; text-decoration: none; }
+}
